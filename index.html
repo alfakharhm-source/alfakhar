@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكاشير - الفخار هايبر ماركت</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 15px;
+}
+.cashier-container {
+    width: 100%;
+    max-width: 2000px;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+/* للشاشات الكبيرة (أكثر من 1400px) */
+@media screen and (min-width: 1401px) {
+    .cashier-container {
+        width: 90%;
+        max-width: 1600px;
+        padding: 30px;
+    }
+}
+
+/* للشاشات المتوسطة (تابلت) */
+@media screen and (max-width: 1024px) {
+    .cashier-container {
+        width: 95%;
+        padding: 15px;
+        border-radius: 15px;
+    }
+}
+
+/* للشاشات الصغيرة (جوال) */
+@media screen and (max-width: 768px) {
+    .cashier-container {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        margin: 0;
+    }
+}
+
+/* للشاشات الصغيرة جداً */
+@media screen and (max-width: 480px) {
+    .cashier-container {
+        padding: 8px;
+        border-radius: 8px;
+    }
+}
+.cashier-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+     margin-bottom: -10px;
+     margin-top: -20px;
+}
+.cashier-header h1 {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+     margin-bottom: -30px;
+    gap: 8px;
+}
+.cashier-info {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    background: rgba(255,255,255,0.2);
+    padding: 8px 15px;
+    border-radius: 30px;
+    margin-bottom: -20px;
+}
+.cashier-info span {
+    font-size: 1.5rem;
+}
+.cashier-content {
+    padding: 20px;
+    margin-bottom: -20px;
+    margin-top: -15px;
+}
+
+/* تنسيق الحقول في صف واحد */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+    align-items: flex-end;
+}
+.form-group {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #495057;
+}
+.form-control {
+    padding: 10px 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+.form-control:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+.search-box {
+    display: flex;
+    gap: 5px;
+}
+.search-box .form-control {
+    flex: 1;
+}
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+.btn-primary { background: #007bff; color: white; }
+.btn-primary:hover { background: #0069d9; transform: translateY(-1px); }
+.btn-success { background: #28a745; color: white; }
+.btn-success:hover { background: #218838; transform: translateY(-1px); }
+.btn-warning { background: #ffc107; color: #333; }
+.btn-warning:hover { background: #e0a800; transform: translateY(-1px); }
+.btn-info { background: #17a2b8; color: white; }
+.btn-info:hover { background: #138496; transform: translateY(-1px); }
+.btn-danger { background: #dc3545; color: white; }
+.btn-danger:hover { background: #c82333; transform: translateY(-1px); }
+.btn-sm { padding: 4px 10px; font-size: 0.8rem; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.table-responsive {
+    overflow-x: auto;
+    margin: 15px 0;
+    margin-top: 0px;
+    height: 300px;
+}
+#products-table th {
+    text-align: center;
+    line-height: 1.2;
+}
+
+#products-table th small {
+    display: block;
+    font-size: 11px;
+    color: #ffffff;
+    margin-top: 2px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+th, td {
+    border: 1px solid #dee2e6;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-style: bold;
+}
+th {
+    background: #667eea;
+    color: white;
+    font-weight: 500;
+}
+#products-table {
+    table-layout: fixed; /* مهم جداً لتثبيت العرض */
+}
+
+/* رقم */
+#products-table th:nth-child(1),
+#products-table td:nth-child(1) {
+    width: 40px;
+}
+
+/* الباركود */
+#products-table th:nth-child(2),
+#products-table td:nth-child(2) {
+    width: 200px;
+}
+
+/* المنتج */
+#products-table th:nth-child(3),
+#products-table td:nth-child(3) {
+    width: 330px;
+}
+
+/* السعر */
+#products-table th:nth-child(4),
+#products-table td:nth-child(4) {
+    width: 90px;
+}
+
+/* الكمية */
+#products-table th:nth-child(5),
+#products-table td:nth-child(5) {
+    width: 70px;
+}
+
+/* الإجمالي */
+#products-table th:nth-child(6),
+#products-table td:nth-child(6) {
+    width: 100px;
+}
+
+/* الضريبة */
+#products-table th:nth-child(7),
+#products-table td:nth-child(7) {
+    width: 90px;
+}
+
+/* التخفيض */
+#products-table th:nth-child(8),
+#products-table td:nth-child(8) {
+    width: 90px;
+}
+
+/* المجموع */
+#products-table th:nth-child(9),
+#products-table td:nth-child(9) {
+    width: 110px;
+}
+
+/* حذف */
+#products-table th:nth-child(10),
+#products-table td:nth-child(10) {
+    width: 70px;
+}
+/* تنسيق جديد للملخص - 4 حقول في كل صف */
+.summary {
+    background: #e8f0f8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 0px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: -10px;
+     margin-top: -5px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    gap: 10px;
+    height: 40px;
+}
+
+.summary-item label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #495057;
+    white-space: nowrap;
+}
+
+.summary-item input {
+    width: 120px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: white;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 6px 8px;
+    transition: 0.2s;
+}
+
+.summary-item input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102,126,234,0.1);
+}
+
+.summary-item input:read-only {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+}
+
+/* تنسيق للشاشات المتوسطة */
+@media (max-width: 1200px) {
+    .summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* تنسيق للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .form-group { 
+        min-width: 100%; 
+    }
+    .summary-item {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .summary-item input {
+        width: 100%;
+    }
+}
+
+/* للشاشات الصغيرة جداً */
+@media (max-width: 480px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+    justify-content: center;
+}
+
+.popup-window {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+.popup-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.popup-header {
+    padding: 12px 20px;
+    background: #667eea;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.search-container { padding: 15px; background: #f8f9fa; border-bottom: 1px solid #dee2e6; }
+.popup-footer { padding: 15px; text-align: center; border-top: 1px solid #dee2e6; }
+.btn-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: white; }
+.btn-close:hover { color: #ddd; }
+.loading {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    color: #667eea;
+}
+.loading-small {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #667eea;
+}
+.loading-small i {
+    animation: spin 1s linear infinite;
+}
+/* تنسيق جديد للتعريفات جنب الحقول */
+.field-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #495057;
+    white-space: nowrap;
+    background: #f8f9fa;
+    padding: 0 8px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.input-with-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0 8px;
+    transition: 0.2s;
+}
+
+.input-with-label:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+.input-with-label .form-control {
+    border: none;
+    padding: 10px 8px;
+    flex: 1;
+    background: transparent;
+}
+
+.input-with-label .form-control:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* تعديل تنسيق الـ search-box */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0 8px;
+    transition: 0.2s;
+}
+
+.search-box:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+.search-box .form-control {
+    border: none;
+    padding: 10px 8px;
+    flex: 1;
+    background: transparent;
+}
+
+.search-box .form-control:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.search-box .btn {
+    margin: 4px 0;
+}
+
+/* تعديل تنسيق الـ form-group */
+.form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+    align-items: center;
+}
+/* تنسيق قائمة طريقة الدفع */
+.payment-method-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 5px 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin: 0 10px;
+}
+
+.payment-method-group label {
+    font-weight: 600;
+    color: #495057;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.payment-method-select {
+    padding: 6px 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.payment-method-select:hover {
+    border-color: #667eea;
+}
+
+.payment-method-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .payment-method-group {
+        width: 100%;
+        margin: 5px 0;
+        justify-content: space-between;
+    }
+    
+    .actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .actions-bar .btn {
+        justify-content: center;
+    }
+}
+
+/* رسائل منبثقة */
+.toast-message {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    z-index: 100000;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: slideInRight 0.3s ease;
+    direction: rtl;
+    font-family: 'Tajawal', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.toast-success { background: #28a745; color: white; }
+.toast-error { background: #dc3545; color: white; }
+.toast-warning { background: #ffc107; color: #333; }
+.toast-info { background: #17a2b8; color: white; }
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+    </style>
+</head>
+<body>
+<div class="cashier-container">
+    <div class="cashier-header">
+        <h1><i class="fas fa-cash-register"></i> الكاشير</h1>
+        <div class="cashier-info">
+            <span><i class="fas fa-user"></i> <span id="cashier-name">Ahmed mohammed alhadabi</span></span>
+            <span><i class="fas fa-calendar-alt"></i> <span id="current-date"></span></span>
+            <span><i class="fas fa-receipt"></i> <span id="invoice-number">INV-00</span></span>
+        </div>
+    </div>
+
+<div class="cashier-content">
+    <!-- صف الزبون: الاسم والهاتف والموقع في صف واحد مع التعريفات جنب الحقول -->
+    <div class="form-row">
+        <div class="form-group">
+            <div class="search-box">
+                <span class="field-label"><i class="fas fa-user"></i> الزبون / CUSTOMER:</span>
+                <input type="text" id="customer-name" class="form-control" placeholder="حدد-Ctrl+X">
+                <button class="btn btn-info btn-sm" onclick="showCustomersPopup()"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="input-with-label">
+                <span class="field-label"><i class="fas fa-phone"></i> رقم الهاتف / TEL:</span>
+                <input type="tel" id="customer-phone" class="form-control" placeholder="أدخل رقم الهاتف">
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="input-with-label">
+                <span class="field-label"><i class="fas fa-map-marker-alt"></i> الموقع / LOCATION:</span>
+                <input type="text" id="customer-location" class="form-control" placeholder="أدخل الموقع">
+            </div>
+        </div>
+    </div>
+
+    <!-- صف الباركود -->
+    <div class="form-row">
+        <div class="form-group">
+            <div class="search-box">
+                <span class="field-label"><i class="fas fa-barcode"></i> قارئ الباركود / BARCODE READER:</span>
+                <input type="text" id="barcode-reader" class="form-control" placeholder="مسح الباركود-Ctrl+Z" autocomplete="off">
+                <button id="openProductsBtn" class="btn btn-info btn-sm" onclick="showProductsPopup()"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div class="table-responsive">
+    <table id="products-table">
+        <thead>
+            <tr>
+                <th>#</th>
+
+                <th>
+                    الباركود<br>
+                    <small>BARCODE</small>
+                </th>
+
+                <th>
+                    السلعة<br>
+                    <small>PRODUCT</small>
+                </th>
+
+                <th>
+                    السعر<br>
+                    <small>PRICE</small>
+                </th>
+
+                <th>
+                    الكمية<br>
+                    <small>QNTY</small>
+                </th>
+
+                <th>
+                    الاجمالي<br>
+                    <small>AMOUNT</small>
+                </th>
+
+                <th>
+                    الضريبة<br>
+                    <small>TAX</small>
+                </th>
+
+                <th>
+                    التخفيض<br>
+                    <small>DISC</small>
+                </th>
+
+                <th>
+                    المجموع<br>
+                    <small>TOTAL</small>
+                </th>
+
+                <th>
+                    حذف<br>
+                    <small>DELETE</small>
+                </th>
+
+            </tr>
+        </thead>
+        <tbody id="cart-items-body"></tbody>
+    </table>
+</div>
+
+        <!-- ملخص الفاتورة - 4 حقول في كل صف -->
+        <div class="summary">
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <label><i class="fas fa-boxes"></i> الكمية / QNTY:</label>
+                    <input type="text" id="total-qty" readonly value="0">
+                </div>
+                  <div class="summary-item">
+                    <label><i class="fas fa-equals"></i> = الإجمالي / AMOUNT:</label>
+                    <input type="text" id="total-amount" readonly value="0.000">
+                </div>
+                <div class="summary-item">
+                    <label><i class=""></i> الضريبة / VAT:</label>
+                    <input type="text" id="total-vat" readonly value="0.000">
+                </div>
+                <div class="summary-item">
+                    <label><i class="fas fa-chart-line"></i> المجموع/TOTAL+الضريبة::</label>
+                    <input type="text" id="total-sum" readonly value="0.000">
+                </div>
+              
+                <div class="summary-item">
+                    <label><i class="fas fa-tags"></i> التخفيض:</label>
+                    <input type="number" id="discount-amount" readonly value="0" step="0.001">
+                </div>
+                <div class="summary-item">
+                    <label><i class="fas fa-calculator"></i> الإجمالي + الخصم:</label>
+                    <input type="text" id="discounted-amount" readonly value="0.000">
+                </div>
+                <div class="summary-item">
+                    <label><i class="fas fa-money-bill"></i> المدفوع / ADVANCE:</label>
+                    <input type="number" id="paid-amount" value="0.000" step="0.001" oninput="calculateRemaining()">
+                </div>
+                <div class="summary-item">
+                    <label><i class="fas fa-coins"></i> الباقي / BALANCE:</label>
+                    <input type="text" id="remaining-amount" readonly value="0.000">
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار الإجراءات مع قائمة طريقة الدفع -->
+<div class="actions-bar">
+    <div class="payment-method-group">
+        <label><i class="fas fa-credit-card"></i> طريقة الدفع:</label>
+        <select id="payment-method" class="payment-method-select">
+            <option value="Cash">💵 Cash / كاش</option>
+            <option value="Visa">💳 Visa / فيزا</option>
+            <option value="BankT">🏦 Bank Transfer / تحويل بنكي</option>
+            <option value="Check">📝 Check / شيك</option>
+            <option value="Debtor">📋 Debtor / آجل</option>
+            <option value="Other">🔄 Other / أخرى</option>
+        </select>
+    </div>
+    <button class="btn btn-success" onclick="payFullAmount()"><i class="fas fa-money-bill-wave"></i> دفع كامل (F7)</button>
+    <button class="btn btn-success" id="saveInvoiceBtn" onclick="saveInvoice()"><i class="fas fa-save"></i> حفظ (F2)</button>
+    <button class="btn btn-info" onclick="clearCashierWithConfirm()"><i class="fas fa-filter"></i> تصفية (F4)</button>
+    <button class="btn btn-warning" onclick="printPreview()"><i class="fas fa-print"></i> معاينة الطباعة (F8)</button>
+    <button class="btn btn-primary" onclick="printInvoice()"><i class="fas fa-print"></i> طباعة (Ctrl+P)</button>
+</div>
+
+<!-- نافذة الزبائن -->
+<div id="customers-popup" class="popup-window">
+    <div class="popup-content">
+        <div class="popup-header"><h3>اختر الزبون</h3><button class="btn-close" onclick="closeCustomersPopup()">×</button></div>
+        <div class="search-container"><div class="search-box"><input type="text" id="popup-customer-search" class="form-control" placeholder="بحث..." onkeyup="searchPopupCustomers()"><button class="btn btn-info" onclick="searchPopupCustomers()"><i class="fas fa-search"></i></button></div></div>
+        <div class="table-responsive"><table id="popup-customers-table"><thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>الموقع</th><th>اختيار</th></tr></thead><tbody id="popup-customers-table-body"></tbody></table></div>
+        <div class="popup-footer"><button class="btn btn-secondary" onclick="closeCustomersPopup()">إغلاق</button></div>
+    </div>
+</div>
+
+<!-- نافذة المنتجات -->
+<div id="products-popup" class="popup-window">
+    <div class="popup-content">
+        <div class="popup-header"><h3>اختر المنتج</h3><button class="btn-close" onclick="closeProductsPopup()">×</button></div>
+        <div class="search-container">
+            <div class="search-box">
+                <span class="field-label"><i class="fas fa-barcode"></i> الباركود / BARCODE:</span>
+                <input type="text" id="popup-product-search" class="form-control" placeholder="مسح الباركود أو البحث..." onkeyup="searchPopupProducts()" onkeypress="handlePopupBarcodeEnter(event)">
+                <button class="btn btn-info" onclick="searchPopupProducts()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table id="popup-products-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الباركود</th>
+                        <th>المنتج</th>
+                        <th>سعر الشراء</th>
+                        <th>قيمة الضريبة</th>
+                        <th>التخفيض</th>
+                        <th>سعر البيع</th>
+                        <th>المتبقي</th>
+                        <th>إضافة</th>
+                    </tr>
+                </thead>
+                <tbody id="popup-products-table-body"></tbody>
+            </table>
+        </div>
+        <div class="popup-footer">
+            <button class="btn btn-secondary" onclick="closeProductsPopup()">إغلاق</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== روابط Google Apps Script ==========
+    const PRODUCTS_API_URL = 'https://script.google.com/macros/s/AKfycbw5tQTQSGBTPJyWeS3uyVaYCZlsfC42AGu3QBZWYZUXVQc7bBIQXgIVSorNHmD9epZsAw/exec';
+    const SHEETS_CUSTOMERS_URL = 'https://script.google.com/macros/s/.../exec';
+    const BILLS_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz9UwXHkr8tJeH_Oz_J5RGET-MabrhoY2mNZuHe6B4NxqPz8hzP6tjkwuadl0VotPk/exec';
+
+    let cartItems = [];
+    let productsData = [];
+    let customersData = [];
+    let currentBillNumber = '';
+    let isProductsLoaded = false;
+    let currentSavedInvoice = null; // رقم الفاتورة المحفوظة
+    let isInvoiceSaved = false; // هل تم حفظ الفاتورة؟
+
+    // ========== دوال عامة ==========
+ function setCurrentDate() {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('current-date').innerText = `${day}-${month}-${year}-${hours}-${minutes}`;
+}
+    
+async function loadNextInvoiceNumber() {
+    try {
+        const branch = "MCT"; // 🔥 تقدر تغير الفرع هنا
+
+        const res = await fetch(`${BILLS_SHEET_URL}?action=getNextBillPreview&branch=${branch}`);
+        const data = await res.json();
+
+        if (data.status === "success") {
+            currentBillNumber = data.BillNo;
+            document.getElementById('invoice-number').innerText = currentBillNumber;
+        } else {
+            showToast("❌ فشل جلب رقم الفاتورة", "error");
+        }
+
+    } catch (err) {
+        console.error(err);
+        showToast("❌ خطأ في الاتصال بالسيرفر", "error");
+    }
+}
+
+    // ========== عرض رسالة منبثقة ==========
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast-message toast-${type}`;
+        let icon = '';
+        if (type === 'success') icon = '<i class="fas fa-check-circle"></i>';
+        else if (type === 'error') icon = '<i class="fas fa-times-circle"></i>';
+        else if (type === 'warning') icon = '<i class="fas fa-exclamation-triangle"></i>';
+        else icon = '<i class="fas fa-info-circle"></i>';
+        toast.innerHTML = `${icon} ${message}`;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.style.animation = 'slideOutRight 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+    
+    // ========== جلب البيانات من Google Sheets مع أيقونة لودنج ==========
+    async function fetchProducts() {
+        const openProductsBtn = document.getElementById('openProductsBtn');
+        const tbody = document.getElementById('cart-items-body');
+        
+        // تعطيل زر فتح نافذة المنتجات أثناء التحميل
+        if (openProductsBtn) {
+            openProductsBtn.disabled = true;
+            openProductsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        }
+        
+        // عرض رسالة تحميل مع أيقونة لودنج صغيرة
+        tbody.innerHTML = `<tr><td colspan="10" class="loading"><div class="loading-small"><i class="fas fa-spinner fa-spin"></i> جاري تحميل البيانات...</div></td></tr>`;
+        
+        try {
+            const url = `${PRODUCTS_API_URL}?action=getProducts&order=desc`;
+            const res = await fetch(url);
+            const result = await res.json();
+            
+            if (result.status === 'success' && result.data) {
+                productsData = result.data.map(p => ({
+                    id: p.id,
+                    barcode: p.Barcode || p.barcode,
+                    name: p.name,
+                    purchasePrice: p.PriceBurches || 0,
+                    price: p.priceNew || 0,
+                    vatPrice: p.VatPrice || 0,
+                    discount: p.discount || 0,
+                    stock: p.Stock || 0
+                }));
+                
+                isProductsLoaded = true;
+                console.log('تم تحميل المنتجات:', productsData.length);
+                renderCart();
+                showToast(`تم تحميل ${productsData.length} منتج بنجاح`, 'success');
+            } else {
+                console.error('خطأ في البيانات:', result);
+                tbody.innerHTML = '<tr><td colspan="10" class="loading">فشل تحميل المنتجات</td></tr>';
+                productsData = [];
+                isProductsLoaded = false;
+                showToast('فشل تحميل المنتجات', 'error');
+            }
+        } catch (error) {
+            console.error('خطأ في جلب المنتجات:', error);
+            tbody.innerHTML = '<tr><td colspan="10" class="loading">خطأ في الاتصال</td></tr>';
+            productsData = [];
+            isProductsLoaded = false;
+            showToast('خطأ في الاتصال بالخادم', 'error');
+        } finally {
+            // إعادة تمكين زر فتح نافذة المنتجات بعد اكتمال التحميل
+            if (openProductsBtn) {
+                openProductsBtn.disabled = false;
+                openProductsBtn.innerHTML = '<i class="fas fa-list"></i>';
+            }
+        }
+    }
+    
+    async function fetchCustomers() {
+        customersData = [];
+    }
+
+    // ========== إدارة السلة ==========
+   function addToCart(product, qty = 1) {
+    if (product.stock < qty) { 
+        showToast(`الكمية المطلوبة (${qty}) أكبر من المتاح (${product.stock})`, 'warning');
+        return; 
+    }
+    
+    const existing = cartItems.find(i => i.id === product.id);
+    
+    if (existing) {
+        const newQty = existing.qty + qty;
+        if (product.stock < newQty) { 
+            showToast(`لا يمكن إضافة الكمية، المتاح ${product.stock}`, 'warning');
+            return; 
+        }
+        existing.qty = newQty;
+        existing.Amount = existing.qty * existing.purchasePrice;
+        existing.total = existing.qty * existing.sellPrice;
+        existing.vatTotal = existing.qty * existing.vatPrice;
+    } else {
+        cartItems.push({
+            id: product.id, 
+            barcode: product.barcode, 
+            name: product.name,
+            purchasePrice: product.purchasePrice,
+            sellPrice: product.price,
+            vatPrice: product.vatPrice,
+            discount: product.discount,
+            qty: qty,
+            Amount: qty * product.purchasePrice,
+            total: qty * product.price,
+            vatTotal: qty * product.vatPrice
+        });
+    }
+    renderCart();
+    updateTotals();
+}
+    
+    function removeFromCart(index) {
+        cartItems.splice(index, 1);
+        renderCart();
+        updateTotals();
+    }
+    
+function updateCartQty(index, newQty) {
+    newQty = parseInt(newQty);
+    if (isNaN(newQty) || newQty < 1) newQty = 1;
+    const item = cartItems[index];
+    const product = productsData.find(p => p.id === item.id);
+    if (product && product.stock < newQty) { 
+        showToast(`الكمية المطلوبة (${newQty}) أكبر من المتاح (${product.stock})`, 'warning');
+        return; 
+    }
+    
+const vatPerUnit = item.vatPrice || 0;
+const discountPerUnit = ((item.purchasePrice + vatPerUnit) * item.discount / 100);
+
+item.qty = newQty;
+item.Amount = item.qty * item.purchasePrice;
+item.total = item.qty * item.sellPrice;
+item.vatTotal = item.qty * vatPerUnit;
+item.discountTotal = discountPerUnit * item.qty;
+    
+    renderCart();
+    updateTotals();
+}
+    
+   function renderCart() {
+    const tbody = document.getElementById('cart-items-body');
+    if (!tbody) return;
+    
+    if (cartItems.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;">لا توجد منتجات في السلة</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = '';
+    cartItems.forEach((item, idx) => {
+        const vatPerUnit = item.vatPrice || 0;
+const discountValue = ((item.purchasePrice + vatPerUnit) * item.discount / 100) * item.qty;
+        const row = tbody.insertRow();
+        row.innerHTML = `
+            <td>${idx+1}</td>
+            <td>${item.barcode || ''}</td>
+            <td>${item.name}</td>
+            <td>${item.purchasePrice.toFixed(3)}</td>
+            <td><input type="number" value="${item.qty}" min="1" style="width:50px; text-align:center;" onchange="updateCartQty(${idx}, this.value)"></td>
+            <td>${item.Amount.toFixed(3)}</td>
+            <td>${item.vatPrice ? (item.vatPrice * item.qty).toFixed(3) : '0.000'}</td>
+            <td>${discountValue.toFixed(3)}</td>
+            <td>${item.total.toFixed(3)}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="removeFromCart(${idx})"><i class="fas fa-trash"></i></button></td>
+        `;
+    });
+}
+    
+   function updateTotals() {
+    let totalQty = 0, totalVat = 0, totalSum = 0, amountSum = 0, discountedSum = 0;
+
+    cartItems.forEach(i => { 
+        totalQty += i.qty; 
+        
+        const vat = fix3(i.vatPrice * i.qty);
+        const amount = fix3(i.purchasePrice * i.qty);
+        const total = fix3(i.sellPrice * i.qty);
+
+        const discount = fix3(((i.purchasePrice + i.vatPrice) * (i.discount || 0) / 100) * i.qty);
+
+        totalVat += vat;
+        totalSum += total;
+        amountSum += amount;
+        discountedSum += discount;
+    });
+
+    const totalWithVat = fix3(amountSum + totalVat);
+    const afterDiscount = fix3(totalWithVat - discountedSum);
+
+    document.getElementById('total-qty').value = totalQty;
+    document.getElementById('total-vat').value = toFixed3(totalVat);
+    document.getElementById('total-amount').value = toFixed3(amountSum);
+    document.getElementById('total-sum').value = toFixed3(totalWithVat);
+    document.getElementById('discount-amount').value = toFixed3(discountedSum);
+    document.getElementById('discounted-amount').value = toFixed3(afterDiscount);
+
+    calculateRemaining();
+}
+    
+    function calculateRemaining() {
+    const total = fix3(parseFloat(document.getElementById('discounted-amount').value) || 0);
+    const paid = fix3(parseFloat(document.getElementById('paid-amount').value) || 0);
+
+    const balance = fix3(paid - total);
+
+    document.getElementById('remaining-amount').value = toFixed3(balance);
+}
+    
+    function payFullAmount() {
+    const total = fix3(parseFloat(document.getElementById('discounted-amount').value) || 0);
+    document.getElementById('paid-amount').value = toFixed3(total);
+    calculateRemaining();
+}
+    
+    // دالة مسح القائمة مع رسالة تأكيد منبثقة
+   function clearCashierWithConfirm() {
+    if (cartItems.length === 0) {
+        showToast('لا توجد منتجات لمسحها', 'info');
+        return;
+    }
+    
+    // إنشاء نافذة منبثقة للتأكيد داخل البرنامج
+    const confirmPopup = document.createElement('div');
+    confirmPopup.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(5px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 100001;
+        animation: fadeIn 0.3s ease;
+    `;
+    
+    confirmPopup.innerHTML = `
+        <div style="background: white; border-radius: 20px; width: 90%; max-width: 400px; padding: 0; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: slideUp 0.3s ease;">
+            <div style="background: #dc3545; padding: 15px 20px; color: white;">
+                <h3 style="margin: 0; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-exclamation-triangle"></i> تأكيد مسح القائمة
+                </h3>
+            </div>
+            <div style="padding: 25px 20px; text-align: center;">
+                <i class="fas fa-trash-alt" style="font-size: 50px; color: #dc3545; margin-bottom: 15px;"></i>
+                <p style="font-size: 1.1rem; margin-bottom: 10px;">هل أنت متأكد من مسح جميع المنتجات من السلة؟</p>
+                <p style="color: #666; font-size: 0.9rem;">يوجد ${cartItems.length} منتج في السلة حالياً</p>
+            </div>
+            <div style="padding: 15px 20px; background: #f8f9fa; display: flex; gap: 10px; justify-content: center;">
+                <button id="confirmClearBtn" style="background: #dc3545; color: white; border: none; padding: 10px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-check"></i> نعم، مسح القائمة
+                </button>
+                <button id="cancelClearBtn" style="background: #6c757d; color: white; border: none; padding: 10px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(confirmPopup);
+    
+    // إضافة الأحداث للأزرار
+    document.getElementById('confirmClearBtn').addEventListener('click', function() {
+        clearCashier();
+        showToast('✅ تم مسح القائمة بنجاح', 'success');
+        confirmPopup.remove();
+    });
+    
+    document.getElementById('cancelClearBtn').addEventListener('click', function() {
+        confirmPopup.remove();
+        showToast('تم إلغاء مسح القائمة', 'info');
+    });
+    
+    // إغلاق النافذة عند الضغط على الخلفية
+    confirmPopup.addEventListener('click', function(e) {
+        if (e.target === confirmPopup) {
+            confirmPopup.remove();
+        }
+    });
+}
+    
+    function clearCashier() {
+        isInvoiceSaved = false;
+        currentSavedInvoice = null;
+        cartItems = [];
+        renderCart();
+        document.getElementById('customer-name').value = '';
+        document.getElementById('customer-phone').value = '';
+        document.getElementById('customer-location').value = '';
+        document.getElementById('discount-amount').value = '0';
+        document.getElementById('paid-amount').value = '0';
+        document.getElementById('payment-method').value = 'Cash';
+        updateTotals();
+        document.getElementById('barcode-reader').value = '';
+        document.getElementById('barcode-reader').focus();
+        loadNextInvoiceNumber();
+    }
+    
+    // دالة الحصول على التاريخ بالتنسيق المطلوب
+ function getFormattedDateTime() {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return `${day}-${month}-${year}-${hours}-${minutes}`;
+}
+
+function fix3(num) {
+    return Math.round((num + Number.EPSILON) * 1000) / 1000;
+}
+
+function toFixed3(num) {
+    return fix3(num).toFixed(3);
+}
+    // حفظ الفاتورة مع تنسيق التاريخ المطلوب
+ // حفظ الفاتورة مع رسالة تأكيد قبل مسح القائمة
+async function saveInvoice() {
+    const saveBtn = document.getElementById('saveInvoiceBtn');
+    if (cartItems.length === 0) {
+        showToast('⚠️ لا توجد منتجات', 'warning');
+        return;
+    }
+
+    const isUpdate = isInvoiceSaved && currentSavedInvoice === currentBillNumber;
+
+ const totalQty = cartItems.reduce((s,i)=>s+i.qty,0);
+
+const totalPxQ = fix3(cartItems.reduce((s,i)=>s + fix3(i.purchasePrice * i.qty),0));
+
+const totalVat = fix3(cartItems.reduce((s,i)=>s + fix3(i.vatPrice * i.qty),0));
+
+const totalAmountWithVat = fix3(totalPxQ + totalVat);
+
+const totalDiscount = fix3(cartItems.reduce((s,i)=>{
+    const vat = i.vatPrice || 0;
+    return s + fix3(((i.purchasePrice + vat) * (i.discount||0)/100) * i.qty);
+},0));
+
+const totalAfterDiscount = fix3(totalAmountWithVat - totalDiscount);
+
+const paid = fix3(parseFloat(document.getElementById('paid-amount').value) || 0);
+
+const balance = fix3(paid - totalAfterDiscount);
+
+
+    const barcodes = cartItems.map(i=>i.barcode||'').join(',');
+    const products = cartItems.map(i=>i.name).join(',');
+   const prices = cartItems.map(i=>fix3(i.purchasePrice).toFixed(3)).join(',');
+const amounts = cartItems.map(i=>fix3(i.Amount).toFixed(3)).join(',');
+const vats = cartItems.map(i=>fix3(i.vatPrice*i.qty).toFixed(3)).join(',');
+    const quantities = cartItems.map(i=>i.qty).join(',');
+    const discounts = cartItems.map(i=>{
+        const vat = i.vatPrice||0.000;
+        return (((i.purchasePrice+vat)*(i.discount||0)/100)*i.qty).toFixed(3);
+    }).join(',');
+    const totalsAfter = cartItems.map(i=>{
+        const vat = i.vatPrice||0.000;
+        const disc = ((i.purchasePrice+vat)*(i.discount||0)/100)*i.qty;
+        return (i.total - disc).toFixed(3);
+    }).join(',');
+
+    const params = new URLSearchParams({
+        action: isUpdate ? "updateBill" : "addBillWithAutoNumber",
+        BillNo: currentBillNumber,
+        branch: "MCT",
+        BillCashair: document.getElementById('cashier-name').innerText,
+        BillCustomer: document.getElementById('customer-name').value||'نقدي',
+        BillPhone: document.getElementById('customer-phone').value||'',
+        BillLocation: document.getElementById('customer-location').value||'',
+        BillTotQNT: totalQty,
+       BillTotPxQ: toFixed3(totalPxQ),
+BillTotVat: toFixed3(totalVat),
+BillTotAMvVAT: toFixed3(totalAmountWithVat),
+BillTotDiscount: toFixed3(totalDiscount),
+BillTotAMvDIS: toFixed3(totalAfterDiscount),
+BillAdvance: toFixed3(paid),
+BillBalance: toFixed3(balance),
+        BillWay: document.getElementById('payment-method').value,
+        BillStatue: "True",
+        BillBarcode: barcodes,
+        BillProducts: products,
+        BillPrice: prices,
+        BillQNT: quantities,
+        BillPxQ: amounts,
+        BillVat: vats,
+        BillDiscount: discounts,
+        BillAmount: totalsAfter
+    });
+// 🔄 تشغيل اللودنج
+saveBtn.disabled = true;
+saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+    try {
+       await fetch(BILLS_SHEET_URL, {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        action: isUpdate ? "updateBill" : "addBillWithAutoNumber",
+        BillNo: currentBillNumber,
+        branch: "MCT",
+
+        BillCashair: document.getElementById('cashier-name').innerText,
+        BillCustomer: document.getElementById('customer-name').value || 'نقدي',
+        BillPhone: document.getElementById('customer-phone').value || '',
+        BillLocation: document.getElementById('customer-location').value || '',
+
+        BillTotQNT: totalQty,
+        BillTotPxQ: toFixed3(totalPxQ),
+        BillTotVat: toFixed3(totalVat),
+        BillTotAMvVAT: toFixed3(totalAmountWithVat),
+        BillTotDiscount: toFixed3(totalDiscount),
+        BillTotAMvDIS: toFixed3(totalAfterDiscount),
+        BillAdvance: toFixed3(paid),
+        BillBalance: toFixed3(balance),
+
+        BillWay: document.getElementById('payment-method').value,
+        BillStatue: "True",
+
+        BillBarcode: barcodes,
+        BillProducts: products,
+        BillPrice: prices,
+        BillQNT: quantities,
+        BillPxQ: amounts,
+        BillVat: vats,
+        BillDiscount: discounts,
+        BillAmount: totalsAfter
+    })
+});
+
+        isInvoiceSaved = true;
+        currentSavedInvoice = currentBillNumber;
+
+        showToast(isUpdate ? "تم تحديث الفاتورة" : "تم حفظ الفاتورة", "success");
+
+    } catch (err) {
+        showToast("خطأ في الحفظ", "error");
+    } finally {
+        // ✅ إيقاف اللودنج
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '<i class="fas fa-save"></i> حفظ (F2)';
+    }
+}
+
+    // ========== الطباعة ==========
+    function printInvoice() {
+        const paymentMethod = document.getElementById('payment-method');
+        const selectedPaymentMethod = paymentMethod.options[paymentMethod.selectedIndex].text;
+         // الحصول على التاريخ بالتنسيق الجديد للطباعة
+   const now = new Date();
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const formattedDate = `${day}-${month}-${year}-${hours}-${minutes}`;
+        const printContent = `
+            <!DOCTYPE html>
+            <html dir="rtl"><head><meta charset="UTF-8"><title>فاتورة</title>
+            <style>
+                body { font-family: 'Tajawal', sans-serif; margin: 10px; } 
+                .invoice { max-width: 80mm; margin: auto; } 
+                .header { text-align: center; margin-bottom: 15px; }
+                .header h3 { margin: 5px 0; }
+                .customer-info { margin: 10px 0; padding: 8px; background: #f8f9fa; border-radius: 5px; font-size: 12px; }
+                table { width: 100%; border-collapse: collapse; margin: 10px 0; } 
+                th, td { border: 1px solid #ccc; padding: 6px; font-size: 11px; text-align: center; } 
+                th { background: #f0f0f0; }
+                .totals { margin-top: 10px; padding: 8px; background: #f8f9fa; border-radius: 5px; }
+                .totals div { margin: 3px 0; font-size: 12px; }
+                .payment-info { margin: 10px 0; padding: 8px; background: #e8f0f8; border-radius: 5px; text-align: center; font-weight: bold; }
+                .footer { text-align: center; margin-top: 15px; font-size: 11px; color: #666; }
+            </style>
+            </head><body><div class="invoice">
+            <div class="header">
+                <h3>${document.getElementById('cashier-name').innerText}</h3>
+                <div>فاتورة رقم: ${document.getElementById('invoice-number').innerText}</div>
+                <div>${new Date().toLocaleString('ar-EG')}</div>
+            </div>
+            <div class="customer-info">
+                <div><strong>الزبون:</strong> ${document.getElementById('customer-name').value || 'نقدي'}</div>
+                <div><strong>الهاتف:</strong> ${document.getElementById('customer-phone').value || '-'}</div>
+                <div><strong>الموقع:</strong> ${document.getElementById('customer-location').value || '-'}</div>
+            </div>
+             <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>المنتج</th>
+                        <th>الكمية</th>
+                        <th>السعر</th>
+                        <th>الإجمالي</th>
+                     </tr>
+                </thead>
+                <tbody>
+                    ${cartItems.map((i,idx)=>`
+                         <tr>
+                             <td>${idx+1}</td>
+                             <td>${i.name}</td>
+                             <td>${i.qty}</td>
+                             <td>${i.sellPrice.toFixed(3)}</td>
+                             <td>${i.total.toFixed(3)}</td>
+                         </tr>
+                    `).join('')}
+                </tbody>
+             </table>
+            <div class="totals">
+                <div><strong>المجموع:</strong> ${document.getElementById('total-amount').value} ر.س</div>
+                <div><strong>الضريبة:</strong> ${document.getElementById('total-vat').value} ر.س</div>
+                <div><strong>الخصم:</strong> ${document.getElementById('discount-amount').value} ر.س</div>
+                <div><strong>الإجمالي النهائي:</strong> ${document.getElementById('discounted-amount').value} ر.س</div>
+            </div>
+            <div class="payment-info">
+                <div><strong>طريقة الدفع:</strong> ${selectedPaymentMethod}</div>
+                <div><strong>المدفوع:</strong> ${document.getElementById('paid-amount').value} ر.س</div>
+                <div><strong>الباقي:</strong> ${document.getElementById('remaining-amount').value} ر.س</div>
+            </div>
+            <div class="footer">
+                شكراً لتسوقكم مع الفخار هايبر ماركت<br>
+                نتمنى لكم يوماً سعيداً
+            </div>
+            </div></body></html>
+        `;
+        const win = window.open('', '_blank');
+        win.document.write(printContent);
+        win.document.close();
+        win.print();
+    }
+    
+    function printPreview() { printInvoice(); }
+
+    // ========== النوافذ المنبثقة ==========
+  function showProductsPopup() { 
+    if (!isProductsLoaded) {
+        showToast('جاري تحميل المنتجات... يرجى الانتظار', 'warning');
+        return;
+    }
+    if (productsData.length === 0) {
+        showToast("لا توجد منتجات متاحة. تأكد من تحميل البيانات.", 'warning');
+        return;
+    }
+    renderPopupProducts(productsData); 
+    document.getElementById('products-popup').style.display = 'flex';
+    
+    // التركيز على حقل الباركود بعد فتح النافذة
+    setTimeout(() => {
+        const searchInput = document.getElementById('popup-product-search');
+        if (searchInput) {
+            searchInput.focus();
+            searchInput.select();
+        }
+    }, 100);
+}
+    
+   function closeProductsPopup() { 
+    document.getElementById('products-popup').style.display = 'none';
+    // إعادة التركيز على حقل الباركود الرئيسي بعد الإغلاق
+    const mainBarcodeInput = document.getElementById('barcode-reader');
+    if (mainBarcodeInput) {
+        mainBarcodeInput.focus();
+    }
+}
+    function showCustomersPopup() { renderPopupCustomers(customersData); document.getElementById('customers-popup').style.display = 'flex'; }
+    function closeCustomersPopup() { document.getElementById('customers-popup').style.display = 'none'; }
+    
+   function searchPopupProducts() { 
+    const term = document.getElementById('popup-product-search').value.trim().toLowerCase(); 
+    const filtered = productsData.filter(p => p.name.toLowerCase().includes(term) || (p.barcode && p.barcode.includes(term))); 
+    renderPopupProducts(filtered);
+    
+    // إبقاء التركيز على حقل البحث
+    const searchInput = document.getElementById('popup-product-search');
+    if (searchInput && term !== '') {
+        searchInput.focus();
+    }
+}
+    
+    function searchPopupCustomers() { 
+        const term = document.getElementById('popup-customer-search').value.trim().toLowerCase(); 
+        const filtered = customersData.filter(c => c.name.toLowerCase().includes(term) || c.phone.includes(term)); 
+        renderPopupCustomers(filtered); 
+    }
+    
+  function renderPopupProducts(products) {
+    const tbody = document.getElementById('popup-products-table-body');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    if (products.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">🚫 لا توجد نتائج</td></tr>';
+        return;
+    }
+    products.forEach((p, idx) => {
+        const row = tbody.insertRow();
+        const vatValue = p.vatPrice || 0;
+        const discountValue = p.discount || 0;
+        
+        row.innerHTML = `
+            <td>${idx+1}</td>
+            <td style="font-family: monospace;">${p.barcode || '-'}</td>
+            <td>${p.name}</td>
+            <td>${p.purchasePrice.toFixed(3)}</td>
+            <td>${vatValue.toFixed(3)}</td>
+            <td>${discountValue > 0 ? discountValue.toFixed(0) + '%' : '-'}</td>
+            <td>${p.price.toFixed(3)}</td>
+            <td>${p.stock}</td>
+            <td><button class="btn btn-success btn-sm" onclick="addToCartFromPopup('${p.id}', 1)"><i class="fas fa-plus"></i> إضافة</button></td>
+        `;
+    });
+}
+    
+    function renderPopupCustomers(customers) {
+        const tbody = document.getElementById('popup-customers-table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        customers.forEach((c, idx) => {
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${idx+1}</td>
+                <td>${c.name}</td>
+                <td>${c.phone}</td>
+                <td>${c.location}</td>
+                <td><button class="btn btn-info btn-sm" onclick="selectCustomer('${c.id}')">اختيار</button></td>
+            `;
+        });
+    }
+    
+ // دالة معالجة إدخال الباركود داخل النافذة المنبثقة
+function handlePopupBarcodeEnter(event) {
+    if (event.key === 'Enter') {
+        const barcode = event.target.value.trim();
+        if (barcode) {
+            // البحث عن المنتج بالباركود
+            const product = productsData.find(p => p.barcode === barcode);
+            if (product) {
+                // إضافة المنتج مباشرة
+                addToCart(product, 1);
+                // إغلاق النافذة
+                closeProductsPopup();
+                // تنظيف حقل الباركود الرئيسي والتركيز عليه
+                const mainBarcodeInput = document.getElementById('barcode-reader');
+                if (mainBarcodeInput) {
+                    mainBarcodeInput.value = '';
+                    mainBarcodeInput.focus();
+                }
+                showToast(`✅ تم إضافة ${product.name}`, 'success');
+            } else {
+                showToast('❌ الباركود غير موجود', 'error');
+                // تنظيف الحقل والاستمرار في البحث
+                event.target.value = '';
+                // الاستمرار في التركيز على الحقل للبحث مرة أخرى
+                event.target.focus();
+            }
+        }
+    }
+}
+
+// تعديل دالة إضافة المنتج من النافذة المنبثقة
+window.addToCartFromPopup = function(id, qty) { 
+    const product = productsData.find(p => p.id == id); 
+    if(product) {
+        addToCart(product, qty);
+        closeProductsPopup();
+        // التركيز على حقل الباركود الرئيسي بعد الإضافة
+        const mainBarcodeInput = document.getElementById('barcode-reader');
+        if (mainBarcodeInput) {
+            mainBarcodeInput.focus();
+        }
+        showToast(`✅ تم إضافة ${product.name}`, 'success');
+    } else {
+        showToast('❌ المنتج غير موجود', 'error');
+    }
+};
+    
+    // قارئ الباركود
+    document.getElementById('barcode-reader').addEventListener('keypress', function(e) { 
+        if(e.key === 'Enter') { 
+            const barcode = this.value.trim(); 
+            const p = productsData.find(p => p.barcode === barcode); 
+            if(p) { 
+                addToCart(p, 1); 
+                this.value = ''; 
+                showToast(`تم إضافة ${p.name}`, 'success');
+            } else {
+                showToast('الباركود غير موجود', 'error');
+            }
+        } 
+    });
+
+    // التهيئة
+  window.addEventListener('load', async () => {
+    setCurrentDate();
+    await fetchProducts();
+    await fetchCustomers();
+    await loadNextInvoiceNumber(); // 🔥 جلب الرقم من السيرفر
+    clearCashier();
+    document.getElementById('barcode-reader').focus();
+});
+</script>
+</body>
+</html>
